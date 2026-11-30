@@ -57,3 +57,10 @@ GitHub Actions runs syntax checks, unit tests and a JSON smoke test. See [workfl
 - [Progress log](docs/PROGRESS.md)
 
 Optional AI suggestions are planned but not implemented yet.
+
+## Repository overview
+
+Read-only Python source hygiene analyzer.
+
+**Topics:** `python` · `static-analysis` · `developer-tools` · `testing`
+
