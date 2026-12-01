@@ -122,6 +122,13 @@ class HtmlReportTests(unittest.TestCase):
         self.assertIn('unreadable', output)
         self.assertIn('Files scanned: 1', output)
 
+    def test_skipped_table_has_column_and_row_headers(self):
+        output = render_html({'files_scanned': 0, 'findings': [],
+                              'skipped_files': {'unreadable': 2}})
+        self.assertIn('<th scope="col">Reason</th>', output)
+        self.assertIn('<th scope="col">Count</th>', output)
+        self.assertIn('<th scope="row">unreadable</th><td>2</td>', output)
+
     def test_empty_report(self):
         output = render_html({'files_scanned': 0, 'findings': [], 'skipped_files': {}})
         self.assertIn('No findings', output)

@@ -13,7 +13,8 @@
 - [x] Configurable rules and exclusions
 - [x] Prune excluded directories
 - [x] Add skipped-file reporting
-- [ ] HTML report with accessible design (implementation pending CI and accessibility review)
+- [x] Standalone HTML report (merged in PR #9; main CI passed)
+- [ ] Complete manual browser and assistive-technology accessibility review
 - [ ] Optional GitHub PR integration (read-only first)
 - [ ] Optional AI suggestions with explicit opt-in and cost limits
 

@@ -94,6 +94,7 @@ def render_html(result: dict) -> str:
         '<th scope="col">Rule</th></tr></thead>'
         f'<tbody>{findings}</tbody></table>'
         '<h2>Skipped files</h2><table><caption>Counts by reason</caption>'
+        '<thead><tr><th scope="col">Reason</th><th scope="col">Count</th></tr></thead>'
         f'<tbody>{skipped}</tbody></table></main></body></html>'
     )
 
