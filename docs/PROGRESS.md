@@ -22,3 +22,7 @@
 ## 2026-11-27 — Standalone HTML report
 - Added opt-in HTML output with escaped dynamic fields, semantic tables and no external resources. Added three regression tests; execution pending CI.
 - Next: verify CI and review rendered report accessibility before further integration.
+
+## 2026-12-01 — HTML report follow-up
+- PR #9 is merged at `f7c9816cac63037f0ec49d817f697878ed5eb632`; [main CI](https://github.com/a30369814-code/devpilot-ai-/actions/runs/46456515267) passed.
+- Added explicit skipped-file table column headers and a regression test. New CI and manual assistive-technology review remain pending.
