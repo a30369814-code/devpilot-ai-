@@ -1,3 +1,4 @@
+import json
 import tempfile
 import subprocess
 import sys
@@ -145,6 +146,36 @@ class HtmlReportTests(unittest.TestCase):
             conflict = subprocess.run(command + ['--html', '--json'],
                                       capture_output=True, text=True)
             self.assertEqual(conflict.returncode, 2)
+
+
+
+class CliContractTests(unittest.TestCase):
+    def test_clean_scan_with_fail_flag_returns_zero(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'clean.py').write_text('x = 1\n', encoding='utf-8')
+            command = [sys.executable, str(Path(__file__).with_name('analyzer.py')),
+                       tmp, '--json', '--fail-on-findings']
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['findings'], [])
+
+    def test_findings_without_fail_flag_return_zero(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'bad.py').write_text('x  ', encoding='utf-8')
+            command = [sys.executable, str(Path(__file__).with_name('analyzer.py')),
+                       tmp, '--json']
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue(json.loads(result.stdout)['findings'])
+
+    def test_missing_path_returns_usage_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            command = [sys.executable, str(Path(__file__).with_name('analyzer.py')),
+                       str(Path(tmp) / 'missing'), '--json']
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, '')
+            self.assertIn('Not a directory', result.stderr)
 
 
 if __name__ == '__main__':
