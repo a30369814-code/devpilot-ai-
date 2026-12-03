@@ -26,3 +26,8 @@
 ## 2026-12-01 — HTML report follow-up
 - PR #9 is merged at `f7c9816cac63037f0ec49d817f697878ed5eb632`; [main CI](https://github.com/a30369814-code/devpilot-ai-/actions/runs/46456515267) passed.
 - Added explicit skipped-file table column headers and a regression test. New CI and manual assistive-technology review remain pending.
+
+## 2026-12-03 — CLI contract verification
+- PR #11 is merged at `83fd144dc78a1347ee89784a1ebf2f37c32cb97d`; [main CI](https://github.com/a30369814-code/devpilot-ai-/actions/runs/46921330656) passed syntax, unit tests and JSON smoke checks.
+- CLI regression tests cover clean scans with the fail flag, findings without the fail flag, and invalid paths (exit codes 0, 0 and 2 respectively).
+- Manual browser and assistive-technology review remains outstanding. Before GitHub PR integration, define a read-only scope, pagination and failure behavior; never execute code from a pull request.
