@@ -26,11 +26,12 @@ def analyze_content(filename: str, content: str, *, rules=None) -> list:
     active_rules = RULES if rules is None else frozenset(rules)
     if active_rules - RULES:
         raise ValueError('Unknown rules: ' + ', '.join(sorted(active_rules - RULES)))
+    content = content.replace('\r\n', '\n').replace('\r', '\n')
     findings = []
     for line_number, line in enumerate(content.splitlines(), 1):
         if 'trailing-whitespace' in active_rules and line.rstrip(' \t') != line:
             findings.append({'file': filename, 'line': line_number, 'rule': 'trailing-whitespace'})
-        if 'python-tab' in active_rules and '\t' in line and Path(filename).suffix == '.py':
+        if 'python-tab' in active_rules and '\t' in line and Path(filename).suffix.lower() == '.py':
             findings.append({'file': filename, 'line': line_number, 'rule': 'python-tab'})
     if 'missing-final-newline' in active_rules and content and not content.endswith('\n'):
         findings.append({'file': filename, 'line': len(content.splitlines()), 'rule': 'missing-final-newline'})
