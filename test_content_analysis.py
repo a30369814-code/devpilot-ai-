@@ -18,3 +18,14 @@ class ContentAnalysisTests(unittest.TestCase):
 
     def test_non_python_tabs(self):
         self.assertEqual(analyze_content('x.js', '\tx\n'), [])
+
+    def test_uppercase_python_extension(self):
+        self.assertEqual(analyze_content('x.PY', '\tx\n'), [
+            {'file': 'x.PY', 'line': 1, 'rule': 'python-tab'},
+        ])
+
+    def test_line_endings_match_local_text_reads(self):
+        expected = analyze_content('x.py', 'x  \n\ty\n')
+        for ending in ('\r\n', '\r'):
+            with self.subTest(ending=ending):
+                self.assertEqual(analyze_content('x.py', 'x  '+ending+'\ty'+ending), expected)
