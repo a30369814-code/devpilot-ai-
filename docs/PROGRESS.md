@@ -31,3 +31,19 @@
 - PR #11 is merged at `83fd144dc78a1347ee89784a1ebf2f37c32cb97d`; [main CI](https://github.com/a30369814-code/devpilot-ai-/actions/runs/46921330656) passed syntax, unit tests and JSON smoke checks.
 - CLI regression tests cover clean scans with the fail flag, findings without the fail flag, and invalid paths (exit codes 0, 0 and 2 respectively).
 - Manual browser and assistive-technology review remains outstanding. Before GitHub PR integration, define a read-only scope, pagination and failure behavior; never execute code from a pull request.
+
+## 2026-12-07 — Reusable analysis engine
+- [PR #13](https://github.com/a30369814-code/devpilot-ai-/pull/13) merged at `329ae76e34d0e980d2067f74ce62ff2e6ad8be75`.
+- Extracted `analyze_content` so decoded source text can be checked without filesystem access or code execution. [Main CI](https://github.com/a30369814-code/devpilot-ai-/actions/runs/47861103053) succeeded.
+
+## 2026-12-09 — Cross-platform content analysis
+- [PR #14](https://github.com/a30369814-code/devpilot-ai-/pull/14) merged at `cd58c8dc33fb73e8fc0e96c9101cf3f1b9dff6c9`.
+- Normalized CRLF and CR line endings and case-insensitive Python extensions. [Main CI](https://github.com/a30369814-code/devpilot-ai-/actions/runs/48343479214) succeeded.
+
+## 2026-12-11 — Proposed read-only PR integration contract
+- First implementation should accept an explicit repository and PR number, enumerate changed files with pagination, and read eligible full file contents at the immutable PR head SHA (including fork heads where accessible).
+- Skip removed files, unsupported extensions, excluded paths, symlinks, oversized files and undecodable content. Do not execute or check out PR code.
+- Apply existing analysis rules to full file contents, not patch fragments. Clearly label findings as whole-file findings, not necessarily introduced by the PR.
+- Report incomplete results explicitly when pagination limits, API errors or inaccessible head contents prevent a complete scan; never present a partial scan as clean.
+- Keep authentication read-only, avoid logging credentials or source contents, and do not post comments or modify PRs in the initial implementation.
+- Test with mocked API responses: multiple pages, renamed and removed files, fork heads, unavailable content, rate limits, and size limits. Manual accessibility review remains outstanding.
