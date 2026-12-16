@@ -25,6 +25,26 @@ class PRAnalysisTests(unittest.TestCase):
         self.assertEqual(result['skipped_files']['removed'], 1)
         self.assertEqual(result['skipped_files']['unsupported_extension'], 1)
 
+    def test_empty_change_list_is_complete(self):
+        result = analyze_pr_files([], lambda name: self.fail(name))
+        self.assertTrue(result['complete'])
+        self.assertEqual(result['files_scanned'], 0)
+        self.assertEqual(result['findings'], [])
+
+    def test_unavailable_file_does_not_hide_other_findings(self):
+        def read(name):
+            if name == 'missing.py':
+                raise OSError('unavailable')
+            return b'print(1)'
+        result = analyze_pr_files(
+            [{'filename': name, 'status': 'modified'}
+             for name in ('missing.py', 'available.py')], read)
+        self.assertFalse(result['complete'])
+        self.assertEqual(result['files_scanned'], 1)
+        self.assertEqual(result['skipped_files']['unavailable'], 1)
+        self.assertEqual([f['rule'] for f in result['findings']],
+                         ['missing-final-newline'])
+
     def test_unavailable_content_marks_partial(self):
         def read(name):
             raise OSError('unavailable')
