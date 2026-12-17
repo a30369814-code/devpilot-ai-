@@ -4,11 +4,12 @@ from pathlib import PurePosixPath
 from analyzer import MAX_FILE_BYTES, SKIP_DIRS, TEXT_EXTENSIONS, analyze_content
 
 
-def analyze_pr_files(changes, read_file, *, exclude_dirs=()):
+def analyze_pr_files(changes, read_file, *, exclude_dirs=(), enumeration_complete=True):
     """Read full bytes at a caller-pinned head; never execute source.
 
     read_file(path) returns bytes or raises OSError for unavailable content.
-    The caller must exclude non-regular objects and report enumeration errors.
+    The caller must exclude non-regular objects and set enumeration_complete
+    to False if enumeration failed or was truncated.
     Findings describe whole files, not only changed lines.
     """
     findings = []
@@ -46,5 +47,6 @@ def analyze_pr_files(changes, read_file, *, exclude_dirs=()):
         findings.extend(analyze_content(name, content))
     return {'files_scanned': scanned, 'findings': findings,
             'skipped_files': skipped, 'scope': 'whole-file',
-            'complete': not any(skipped[key] for key in
+            'enumeration_complete': enumeration_complete,
+            'complete': enumeration_complete and not any(skipped[key] for key in
                                 ('unavailable', 'undecodable', 'too_large'))}
