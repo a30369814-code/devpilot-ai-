@@ -31,6 +31,21 @@ class PRAnalysisTests(unittest.TestCase):
         self.assertEqual(result['files_scanned'], 0)
         self.assertEqual(result['findings'], [])
 
+    def test_truncated_enumeration_is_not_clean(self):
+        result = analyze_pr_files([], lambda name: self.fail(name),
+                                  enumeration_complete=False)
+        self.assertFalse(result['complete'])
+        self.assertFalse(result['enumeration_complete'])
+
+    def test_partial_enumeration_preserves_findings(self):
+        result = analyze_pr_files(
+            [{'filename': 'a.py', 'status': 'modified'}],
+            lambda name: b'print(1)', enumeration_complete=False)
+        self.assertFalse(result['complete'])
+        self.assertEqual(result['files_scanned'], 1)
+        self.assertEqual([f['rule'] for f in result['findings']],
+                         ['missing-final-newline'])
+
     def test_unavailable_file_does_not_hide_other_findings(self):
         def read(name):
             if name == 'missing.py':
