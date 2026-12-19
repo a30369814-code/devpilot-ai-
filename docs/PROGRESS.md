@@ -47,3 +47,8 @@
 - Report incomplete results explicitly when pagination limits, API errors or inaccessible head contents prevent a complete scan; never present a partial scan as clean.
 - Keep authentication read-only, avoid logging credentials or source contents, and do not post comments or modify PRs in the initial implementation.
 - Test with mocked API responses: multiple pages, renamed and removed files, fork heads, unavailable content, rate limits, and size limits. Manual accessibility review remains outstanding.
+
+## 2026-12-19 — PR integration status
+- [PR #16](https://github.com/a30369814-code/devpilot-ai-/pull/16) remains open: transport-independent whole-file analysis, skip accounting and explicit incomplete-enumeration reporting. [PR CI](https://github.com/a30369814-code/devpilot-ai-/actions/runs/49987776886) succeeded for head `5ad866cbc0ca989aaede76a246a54ac89a172d84`.
+- [PR #17](https://github.com/a30369814-code/devpilot-ai-/pull/17) merged on December 18 at `7c74f32dc64c831bc19478c84da5e8749de7c88b`, adding `docs/PR_INTEGRATION_CHECKLIST.md`.
+- Next implementation: read-only transport with pagination, immutable head reads and explicit partial results. The core does not yet enforce regular-file reads or provide a network client. Manual accessibility review remains outstanding.
