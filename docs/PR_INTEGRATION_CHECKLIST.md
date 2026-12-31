@@ -1,6 +1,6 @@
 # PR integration acceptance checklist
 
-The proposed analysis core in PR #16 is transport-independent. It is not a usable GitHub client yet.
+The analysis core from PR #16 is merged into main and transport-independent. It is not a usable GitHub client yet. `analyze_pr_files` in `pr_analysis.py` accepts changed-file records, a caller-supplied byte reader and an enumeration-completeness flag. The caller remains responsible for pinned regular-file reads and complete enumeration.
 
 ## Transport acceptance criteria
 
@@ -22,4 +22,4 @@ The proposed analysis core in PR #16 is transport-independent. It is not a usabl
 | Oversized or invalid UTF-8 content | Explicit skip and incomplete analysis |
 | Removed file | No content fetch |
 
-Use mocked transport responses for regression tests. Do not log tokens or source contents. This checklist describes future work, not implemented capabilities.
+Use mocked transport responses for regression tests. Do not log tokens or source contents. The transport acceptance criteria describe future work, not implemented network capabilities.

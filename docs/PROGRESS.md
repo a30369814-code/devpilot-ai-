@@ -52,3 +52,9 @@
 - [PR #16](https://github.com/a30369814-code/devpilot-ai-/pull/16) remains open: transport-independent whole-file analysis, skip accounting and explicit incomplete-enumeration reporting. [PR CI](https://github.com/a30369814-code/devpilot-ai-/actions/runs/49987776886) succeeded for head `5ad866cbc0ca989aaede76a246a54ac89a172d84`.
 - [PR #17](https://github.com/a30369814-code/devpilot-ai-/pull/17) merged on December 18 at `7c74f32dc64c831bc19478c84da5e8749de7c88b`, adding `docs/PR_INTEGRATION_CHECKLIST.md`.
 - Next implementation: read-only transport with pagination, immutable head reads and explicit partial results. The core does not yet enforce regular-file reads or provide a network client. Manual accessibility review remains outstanding.
+
+## 2026-12-29 — PR analysis core merged
+- [PR #16](https://github.com/a30369814-code/devpilot-ai-/pull/16) squash-merged at `d20e735574293b42dd0658470c918757ddd9c4cd`.
+- [Main CI](https://github.com/a30369814-code/devpilot-ai-/actions/runs/52460660702) passed syntax, JSON smoke and all 37 unit tests (0.277 seconds).
+- The transport-independent core is available for callers that supply pinned, regular-file bytes and enumeration completeness. No GitHub network client or PR CLI exists yet.
+- Next: implement and mock-test the read-only transport against the acceptance checklist; keep the roadmap item open until end-to-end integration is verified.
